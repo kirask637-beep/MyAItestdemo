@@ -1,0 +1,3 @@
+<script setup lang="ts">defineProps<{doc:{title:string;subject:string;type:string;major:string;generation:string;year:string;date:string;owner:string;color:string;icon:string}}>()
+</script>
+<template><article class="document-card"><div class="doc-head"><span class="file-icon" :class="doc.color">{{doc.icon}}</span><button class="more">···</button></div><h3>{{doc.title}}</h3><p>{{doc.type}} <span>·</span> {{doc.subject}}</p><div class="doc-meta"><span>{{doc.major}}</span><span>{{doc.year}}</span></div><div class="doc-footer"><span class="avatar tiny">{{doc.owner.split(' ').map(w=>w[0]).join('')}}</span><span>{{doc.owner}}</span><time>{{doc.date}}</time></div></article></template>
