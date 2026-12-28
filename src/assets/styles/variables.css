@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+  :root {
+  font-family:'DM Sans',sans-serif;
+  color:#1e293b;
+  background:#f8fafc;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  font-optical-sizing:auto;
+  font-size:14px;
+  --navy:#172554;
+  --blue:#3b82f6;
+  --muted:#718096;
+  --border:#e6eaf0;
+  --surface:#fff
+}
+
+/* Green and white palette. Keep layout rules above unchanged. */
+:root {
+  --sidebar-green:#216b55;
+  --main-background:#eff5f1;
+  --card-background:#ffffff;
+  --primary-green:#328f72;
+  --primary-hover:#26745b;
+  --main-text:#263c34;
+  --secondary-text:#82928a;
+  --border-color:#dde9e2;
+  --accent-background:#e6f2eb;
+  color:var(--main-text);
+  background:var(--main-background);
+  --navy:var(--main-text);
+  --blue:var(--primary-green);
+  --muted:var(--secondary-text);
+  --border:var(--border-color);
+  --surface:var(--card-background);
+}

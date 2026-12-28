@@ -1,0 +1,205 @@
+
+
+.dots {
+  margin-left:auto;
+  color:#8490a1;
+  font-size:20px
+}
+
+.today {
+  font-size:11px;
+  color:#778398
+}
+
+.welcome-row,.page-title-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:27px
+}
+
+.eyebrow {
+  font-size:9px;
+  letter-spacing:1.3px;
+  color:#93a0b1;
+  font-weight:700;
+  margin-bottom:8px
+}
+
+.subtitle {
+  font-size:12px;
+  color:#8390a1;
+  margin-bottom:0
+}
+
+.wave {
+  color:#f1ab52;
+  font-size:17px
+}
+
+.trend {
+  color:#31a879;
+  font-weight:700
+}
+
+.section-heading {
+  margin-bottom:15px
+}
+
+.text-link {
+  font-size:11px;
+  color:#356bc8;
+  font-weight:600
+}
+
+.doc-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center
+}
+
+.more {
+  border:0;
+  background:none;
+  color:#8996a7;
+  font-size:19px
+}
+
+.doc-meta {
+  display:flex;
+  gap:6px;
+  margin-bottom:13px
+}
+
+.doc-meta span {
+  font-size:9px;
+  color:#758398;
+  background:#f5f7fa;
+  padding:4px 6px;
+  border-radius:4px
+}
+
+.doc-footer {
+  border-top:1px solid #eff1f5;
+  padding-top:9px;
+  display:flex;
+  align-items:center;
+  color:#788497;
+  font-size:9px
+}
+
+.doc-footer time {
+  margin-left:auto;
+  color:#9aa4b1
+}
+
+.plain-btn {
+  border:1px solid #e4e9ef;
+  border-radius:5px;
+  background:white;
+  color:#708096;
+  font-size:10px;
+  padding:7px 9px
+}
+
+.blue-dot {
+  background:#edf3ff;
+  color:#4778d5
+}
+
+.green-dot {
+  background:#eaf8f0;
+  color:#38a66c
+}
+
+.amber-dot {
+  background:#fff4e8;
+  color:#da9139
+}
+
+.page-title-row {
+  margin-bottom:25px
+}
+
+.second {
+  margin-top:23px
+}
+
+.danger-text {
+  color:#d46a65
+}
+
+.inline-add {
+  display:flex;
+  gap:8px;
+  margin-bottom:12px
+}
+
+.approved {
+  background:#eaf8ef;
+  color:#3d9665
+}
+
+.role-pill.admin {
+  background:#edf2ff;
+  color:#4d6ec2
+}
+
+.role-pill.teacher {
+  background:#f1edff;
+  color:#775dbc
+}
+
+.role-pill.student {
+  background:#eaf8ef;
+  color:#3b9061
+}
+
+.setting-note {
+  font-size:9px;
+  color:#9aa4b1;
+  padding-top:10px;
+  border-top:1px solid #eff1f4
+}
+
+.saved-note {
+  font-size:10px;
+  color:#39865d;
+  margin-right:auto;
+  align-self:center
+}
+
+.demo-note {
+  font-size:9px;
+  color:#9aa4b1
+}
+
+.demo-banner {
+  background:#f5f8fc;
+  border-radius:5px;
+  padding:9px;
+  margin-top:15px;
+  color:#7b899c;
+  font-size:9px
+}
+
+.demo-banner span {
+  color:#4d7bd1;
+  margin-right:5px
+}
+
+.dashboard-section {
+  padding:17px;
+  margin-bottom:16px
+}
+
+.dashboard-section th,.dashboard-section td {
+  padding-left:10px;
+  padding-right:10px
+}
+
+.dashboard-section td {
+  font-size:10px
+}
+.wave { color:var(--primary-green); }
+.trend { color:var(--primary-green); }
