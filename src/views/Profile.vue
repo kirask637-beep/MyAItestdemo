@@ -1,11 +1,62 @@
-<script setup lang="ts">
-import { computed, inject, ref, type Ref } from 'vue'
-import { users, type UserProfile } from '../data'
-const role=inject<Ref<string>>('unidoc-role',ref('Admin'))
-const profile=computed<UserProfile>(()=>users.value.find(user=>user.role===role.value)??users.value[0]!)
-const name=computed({get:()=>profile.value.name,set:(value:string)=>{profile.value.name=value;profile.value.initials=value.split(' ').map(part=>part[0]).join('').slice(0,2).toUpperCase()}})
-const email=computed({get:()=>profile.value.email,set:(value:string)=>{profile.value.email=value}})
-const saved=ref(false),digest=ref(true),updates=ref(true)
-const roleLabel=computed(()=>role.value==='Admin'?'Administrator':role.value)
+<script setup>
+import { computed, ref } from 'vue'
+import { currentUser, saveData } from '../data.js'
+
+const saved = ref(false)
+const digest = ref(true)
+const updates = ref(true)
+const name = computed({
+  get: () => currentUser.value.name,
+  set: value => {
+    currentUser.value.name = value
+    currentUser.value.initials = value.slice(0, 1).toUpperCase()
+  },
+})
+const email = computed({
+  get: () => currentUser.value.email,
+  set: value => { currentUser.value.email = value },
+})
+
+function saveProfile() {
+  saveData()
+  saved.value = true
+}
 </script>
-<template><section><div class="page-title-row"><div><div class="eyebrow">YOUR ACCOUNT</div><h1>Profile &amp; settings</h1><p class="subtitle">Manage your personal details and portal preferences.</p></div></div><div class="profile-layout"><div><div class="panel profile-card"><div class="profile-banner"></div><div class="profile-main"><div class="profile-avatar">{{profile.initials}}</div><div class="profile-identity"><h2>{{profile.name}}</h2><p>{{profile.email}}</p><span class="role-pill" :class="profile.role.toLowerCase()">{{roleLabel}}</span></div><button class="button secondary small-button">Change photo</button></div><div class="profile-details"><div><small>ACCOUNT ROLE</small><strong>{{roleLabel}}</strong></div><div><small>MEMBER SINCE</small><strong>September 2023</strong></div><div><small>DEPARTMENT</small><strong>{{profile.major}}</strong></div></div></div><section class="panel academic-info-panel"><div class="panel-heading"><div><h2>Academic Information</h2><p>Assigned academic group and current school year.</p></div><span class="academic-lock" title="Managed in User Management">⌑</span></div><div class="academic-info-grid"><article class="academic-info-item"><span class="academic-info-icon blue">⌂</span><div><small>MAJOR</small><strong>{{profile.major||'Not assigned'}}</strong></div></article><article class="academic-info-item"><span class="academic-info-icon violet">♙</span><div><small>GENERATION</small><strong>{{profile.generation||'Not assigned'}}</strong></div></article><article class="academic-info-item"><span class="academic-info-icon green">▤</span><div><small>ACADEMIC YEAR</small><strong>{{profile.year||'Not assigned'}}</strong></div></article><article class="academic-info-item"><span class="academic-info-icon orange">◷</span><div><small>SCHOOL YEAR</small><strong>{{profile.schoolYear||'Not assigned'}}</strong></div></article></div><p class="academic-permission-note">{{role==='Admin'?'Academic assignments are managed through User Management.':'Your academic information is assigned by an administrator.'}}</p></section><div class="panel settings-panel"><div class="panel-heading"><div><h2>Preferences</h2><p>Choose what you’d like to hear about.</p></div></div><label class="toggle-row"><span><b>Weekly activity digest</b><small>A summary of document activity every Monday.</small></span><input type="checkbox" v-model="digest"/><i></i></label><label class="toggle-row"><span><b>Approval updates</b><small>Get notified when a document needs your review.</small></span><input type="checkbox" v-model="updates"/><i></i></label><div class="setting-note">Preference changes apply to this demo session only.</div></div></div><form class="panel edit-profile" @submit.prevent="saved=true"><div class="panel-heading"><div><h2>Personal information</h2><p>Update your name and contact details.</p></div></div><div class="field"><label>Full name</label><input v-model="name"/></div><div class="field"><label>Email address</label><input v-model="email" type="email"/></div><div class="field"><label>Role</label><input :value="roleLabel" disabled/></div><div class="form-actions"><span v-if="saved" class="saved-note">✓ Changes saved for this demo.</span><button class="button primary">Save changes</button></div></form></div></section></template>
+
+<template>
+  <section>
+    <div class="page-title-row"><div><div class="eyebrow">YOUR ACCOUNT</div><h1>Profile and settings</h1><p class="subtitle">Your account and academic information.</p></div></div>
+    <div class="profile-layout">
+      <div>
+        <div class="panel profile-card">
+          <div class="profile-banner"></div>
+          <div class="profile-main">
+            <div class="profile-avatar">{{ currentUser.initials }}</div>
+            <div class="profile-identity"><h2>{{ currentUser.name }}</h2><p>{{ currentUser.email }}</p><span class="role-pill">{{ currentUser.role }}</span></div>
+          </div>
+          <div class="profile-details">
+            <div><small>ROLE</small><strong>{{ currentUser.role }}</strong></div>
+            <div><small>MAJOR</small><strong>{{ currentUser.major || 'Not assigned' }}</strong></div>
+            <div><small>ACADEMIC YEAR</small><strong>{{ currentUser.year || 'Not assigned' }}</strong></div>
+          </div>
+        </div>
+
+        <div class="panel settings-panel">
+          <div class="panel-heading"><div><h2>Preferences</h2><p>These are visual demo settings.</p></div></div>
+          <label class="toggle-row"><span><b>Weekly activity digest</b><small>Show a weekly activity summary.</small></span><input v-model="digest" type="checkbox" /><i></i></label>
+          <label class="toggle-row"><span><b>Approval updates</b><small>Show approval updates in this demo.</small></span><input v-model="updates" type="checkbox" /><i></i></label>
+        </div>
+      </div>
+
+      <form class="panel edit-profile" @submit.prevent="saveProfile">
+        <div class="panel-heading"><div><h2>Personal information</h2><p>Update your name and email.</p></div></div>
+        <div class="field"><label>Full name</label><input v-model="name" required /></div>
+        <div class="field"><label>Email address</label><input v-model="email" type="email" required /></div>
+        <div class="field"><label>Major</label><input :value="currentUser.major || 'Not assigned'" disabled /></div>
+        <div class="field"><label>Generation</label><input :value="currentUser.generation || 'Not assigned'" disabled /></div>
+        <div class="field"><label>Academic year</label><input :value="currentUser.year || 'Not assigned'" disabled /></div>
+        <div class="form-actions"><span v-if="saved" class="saved-note">Saved in this browser.</span><button class="button primary">Save changes</button></div>
+      </form>
+    </div>
+  </section>
+</template>

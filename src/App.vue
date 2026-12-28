@@ -1,12 +1,32 @@
-<script setup lang="ts">
-import { computed, provide, ref } from 'vue'
+<script setup>
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import AppSidebar from './components/AppSidebar.vue'
+import { currentRole, saveData } from './data.js'
 import AppHeader from './components/AppHeader.vue'
+import AppSidebar from './components/AppSidebar.vue'
+
 const route = useRoute()
-const role = ref(localStorage.getItem('unidoc-role') || 'Admin')
-provide('unidoc-role', role)
-const isLogin = computed(() => route.path === '/login')
-function setRole(value: string) { role.value = value; localStorage.setItem('unidoc-role', value) }
+const isLoginPage = computed(() => route.path === '/login')
+
+function changeRole(role) {
+  currentRole.value = role
+  localStorage.setItem('unidoc-role', role)
+  saveData()
+}
 </script>
-<template><div v-if="isLogin" class="login-layout"><router-view /></div><div v-else class="app-shell"><AppSidebar :role="role" /><div class="main-area"><AppHeader :role="role" @role-change="setRole"/><main class="page-content"><router-view /></main></div></div></template>
+
+<template>
+  <div v-if="isLoginPage" class="login-layout">
+    <router-view />
+  </div>
+
+  <div v-else class="app-shell">
+    <AppSidebar :role="currentRole" />
+    <div class="main-area">
+      <AppHeader :role="currentRole" @role-change="changeRole" />
+      <main class="page-content">
+        <router-view />
+      </main>
+    </div>
+  </div>
+</template>

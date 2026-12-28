@@ -1,13 +1,93 @@
-<script setup lang="ts">
+<script setup>
 import { computed, ref } from 'vue'
-import { users, majors, generations, years } from '../data'
+import { generations, majors, saveData, users, years } from '../data.js'
 import DataTable from '../components/DataTable.vue'
 import SearchBar from '../components/SearchBar.vue'
-type UserDraft = { name:string; email:string; role:string; major:string; generation:string; year:string; schoolYear:string; initials:string; color:string }
-const query=ref(''), modal=ref(false), editing=ref(-1)
-const draft=ref<UserDraft>({name:'',email:'',role:'Student',major:majors[0]||'',generation:generations[0]||'',year:years[0]||'',schoolYear:'2026–2027',initials:'',color:'blue'})
-const filtered=computed(()=>users.value.filter(user=>(user.name+user.email+user.role+user.major+user.generation+user.year).toLowerCase().includes(query.value.toLowerCase())))
-function open(i=-1){editing.value=i;const current=users.value[i];draft.value=i>=0&&current?{...current}:{name:'',email:'',role:'Student',major:majors[0]||'',generation:generations[0]||'',year:years[0]||'',schoolYear:'2026–2027',initials:'',color:'blue'};modal.value=true}
-function save(){draft.value.initials=draft.value.name.split(' ').map(part=>part[0]).join('').slice(0,2).toUpperCase();if(editing.value>=0)users.value[editing.value]={...draft.value};else users.value.push({...draft.value});modal.value=false}
+
+const searchText = ref('')
+const showForm = ref(false)
+const editIndex = ref(-1)
+const draft = ref({})
+
+const shownUsers = computed(() => {
+  const result = []
+  const search = searchText.value.toLowerCase()
+  for (const user of users.value) {
+    const details = `${user.name} ${user.email} ${user.role} ${user.major} ${user.generation} ${user.year}`.toLowerCase()
+    if (details.includes(search)) result.push(user)
+  }
+  return result
+})
+
+function openForm(index) {
+  editIndex.value = index
+  if (index === -1) {
+    draft.value = {
+      name: '', email: '', role: 'Student', major: majors.value[0] || '',
+      generation: generations.value[0] || '', year: years.value[0] || '',
+      schoolYear: '2026–2027', initials: '', color: 'blue',
+    }
+  } else {
+    draft.value = { ...users.value[index] }
+  }
+  showForm.value = true
+}
+
+function saveUser() {
+  draft.value.initials = draft.value.name.slice(0, 1).toUpperCase()
+  if (editIndex.value === -1) users.value.push({ ...draft.value })
+  else users.value[editIndex.value] = { ...draft.value }
+  saveData()
+  showForm.value = false
+}
+
+function deleteUser(user) {
+  const index = users.value.indexOf(user)
+  users.value.splice(index, 1)
+  saveData()
+}
 </script>
-<template><section><div class="page-title-row"><div><div class="eyebrow">PEOPLE & ACCESS</div><h1>User management</h1><p class="subtitle">Manage portal accounts and academic affiliations.</p></div><button class="button primary" @click="open()">＋ Add user</button></div><div class="user-stats"><div class="mini-stat"><span class="stat-icon blue">♙</span><span><small>Total users</small><strong>{{users.length.toLocaleString()}}</strong></span></div><div class="mini-stat"><span class="stat-icon green">✓</span><span><small>Active this month</small><strong>3,418</strong></span></div><div class="mini-stat"><span class="stat-icon purple">♧</span><span><small>Teachers</small><strong>{{users.filter(user=>user.role==='Teacher').length}}</strong></span></div></div><div class="panel user-table-panel"><div class="user-toolbar"><div><h2>All users <span class="count-label">{{users.length}}</span></h2><p>Review roles, majors and academic group assignments.</p></div><SearchBar v-model="query" placeholder="Search users…"/></div><DataTable :columns="['USER','ROLE','MAJOR','GENERATION','ACADEMIC YEAR','ACTIONS']"><tr v-for="(user,index) in filtered" :key="user.email"><td><div class="user-name-cell"><span class="avatar" :class="user.color">{{user.initials}}</span><span><strong>{{user.name}}</strong><small>{{user.email}}</small></span></div></td><td><span class="role-pill" :class="user.role.toLowerCase()">{{user.role}}</span></td><td>{{user.major}}</td><td>{{user.generation}}</td><td>{{user.year}}</td><td><button class="table-action" @click="open(users.indexOf(user))">Edit</button><button class="table-action danger-text" @click="users.splice(users.indexOf(user),1)">Delete</button></td></tr></DataTable></div><div v-if="modal" class="modal-backdrop" @click.self="modal=false"><div class="modal"><button class="modal-close" @click="modal=false">×</button><h2>{{editing>=0?'Edit user':'Add user'}}</h2><p>Update this account’s profile and assigned academic group.</p><div class="field"><label>Full name</label><input v-model="draft.name" required/></div><div class="field"><label>Email address</label><input v-model="draft.email" type="email" required/></div><div class="field-grid"><div class="field"><label>Role</label><select v-model="draft.role"><option>Admin</option><option>Teacher</option><option>Student</option></select></div><div class="field"><label>Major</label><select v-model="draft.major"><option v-for="m in majors" :key="m">{{m}}</option></select></div><div class="field"><label>Generation</label><select v-model="draft.generation"><option v-for="g in generations" :key="g">{{g}}</option></select></div><div class="field"><label>Academic Year</label><select v-model="draft.year"><option v-for="academicYear in years" :key="academicYear">{{academicYear}}</option></select></div></div><div class="form-actions"><button class="button secondary" @click="modal=false">Cancel</button><button class="button primary" :disabled="!draft.name.trim()||!draft.email.trim()" @click="save">Save user</button></div></div></div></section></template>
+
+<template>
+  <section>
+    <div class="page-title-row">
+      <div><div class="eyebrow">PEOPLE & ACCESS</div><h1>User management</h1><p class="subtitle">Manage accounts and their academic groups.</p></div>
+      <button class="button primary" @click="openForm(-1)">＋ Add user</button>
+    </div>
+
+    <div class="user-stats">
+      <div class="mini-stat"><span><small>Total users</small><strong>{{ users.length }}</strong></span></div>
+      <div class="mini-stat"><span><small>Teachers</small><strong>{{ users.filter(user => user.role === 'Teacher').length }}</strong></span></div>
+      <div class="mini-stat"><span><small>Students</small><strong>{{ users.filter(user => user.role === 'Student').length }}</strong></span></div>
+    </div>
+
+    <div class="panel user-table-panel">
+      <div class="user-toolbar"><div><h2>All users</h2><p>Change a user's role or academic group.</p></div><SearchBar v-model="searchText" placeholder="Search users…" /></div>
+      <DataTable :columns="['USER', 'ROLE', 'MAJOR', 'GENERATION', 'ACADEMIC YEAR', 'ACTIONS']">
+        <tr v-for="user in shownUsers" :key="user.email">
+          <td><strong>{{ user.name }}</strong><br /><small>{{ user.email }}</small></td>
+          <td>{{ user.role }}</td><td>{{ user.major }}</td><td>{{ user.generation }}</td><td>{{ user.year }}</td>
+          <td><button class="table-action" @click="openForm(users.indexOf(user))">Edit</button><button class="table-action danger-text" @click="deleteUser(user)">Delete</button></td>
+        </tr>
+      </DataTable>
+      <div v-if="!shownUsers.length" class="empty-state">No users match your search.</div>
+    </div>
+
+    <div v-if="showForm" class="modal-backdrop" @click.self="showForm = false">
+      <form class="modal" @submit.prevent="saveUser">
+        <button type="button" class="modal-close" @click="showForm = false">×</button>
+        <h2>{{ editIndex === -1 ? 'Add user' : 'Edit user' }}</h2>
+        <p>Enter the account details and academic group.</p>
+        <div class="field"><label>Full name</label><input v-model="draft.name" required /></div>
+        <div class="field"><label>Email address</label><input v-model="draft.email" type="email" required /></div>
+        <div class="field-grid">
+          <div class="field"><label>Role</label><select v-model="draft.role"><option>Admin</option><option>Teacher</option><option>Student</option></select></div>
+          <div class="field"><label>Major</label><select v-model="draft.major"><option v-for="item in majors" :key="item">{{ item }}</option></select></div>
+          <div class="field"><label>Generation</label><select v-model="draft.generation"><option v-for="item in generations" :key="item">{{ item }}</option></select></div>
+          <div class="field"><label>Academic year</label><select v-model="draft.year"><option v-for="item in years" :key="item">{{ item }}</option></select></div>
+        </div>
+        <div class="form-actions"><button type="button" class="button secondary" @click="showForm = false">Cancel</button><button class="button primary">Save user</button></div>
+      </form>
+    </div>
+  </section>
+</template>

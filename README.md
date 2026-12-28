@@ -1,42 +1,31 @@
-# frontend
+# UniDoc
 
-This template should help get you started developing with Vue 3 in Vite.
+UniDoc is a small Vue 3 demo for sharing academic documents and assignments. It uses JavaScript, Vue Router, and browser LocalStorage. There is no backend.
 
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Run the project
 
 ```sh
 pnpm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 pnpm dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Open the local address printed by Vite. The document library route is `/documents`.
+
+To make a production build:
 
 ```sh
 pnpm build
 ```
+
+## Main files
+
+- `src/main.js` starts Vue and lists the page routes.
+- `src/App.vue` shows the shared header, sidebar, and current page.
+- `src/data.js` contains sample data and small LocalStorage save/load functions.
+- `src/components` contains the header, sidebar, table, search box, and document card.
+- `src/views` contains one Vue file for each page.
+- `src/global.css` contains shared layout and color styles. `Assignments.vue` has scoped styles for its own assignment layout.
+
+## Demo notes
+
+Use the role selector in the top bar to preview Admin, Teacher, and Student screens. Data changes are saved in LocalStorage on this browser only. They do not appear on other computers. Uploaded file contents are not stored; assignment downloads use a small demo file.

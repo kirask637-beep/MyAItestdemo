@@ -1,10 +1,52 @@
-<script setup lang="ts">
-import { ref } from 'vue'
-import { majors, generations, years, subjects } from '../data'
+<script setup>
+import { computed, ref } from 'vue'
+import { generations, majors, saveData, subjects, years } from '../data.js'
 import DataTable from '../components/DataTable.vue'
-const active=ref('Majors'), tabs=['Majors','Generations','Academic years','Subjects']
-const values=ref([...majors]), newItem=ref(''), notice=ref('')
-function add(){if(newItem.value.trim()){values.value.push(newItem.value.trim());newItem.value='';notice.value='Added to this demo view.'}}
-function select(t:string){active.value=t;values.value=t==='Majors'?[...majors]:t==='Generations'?[...generations]:t==='Academic years'?[...years]:[...subjects];notice.value=''}
+
+const activeList = ref('Majors')
+const newName = ref('')
+const notice = ref('')
+const lists = { Majors: majors, Generations: generations, 'Academic years': years, Subjects: subjects }
+const currentList = computed(() => lists[activeList.value].value)
+
+function addItem() {
+  const name = newName.value.trim()
+  if (!name) return
+  currentList.value.push(name)
+  newName.value = ''
+  saveData()
+  notice.value = 'Added to this demo.'
+}
+
+function removeItem(index) {
+  currentList.value.splice(index, 1)
+  saveData()
+}
 </script>
-<template><section><div class="page-title-row"><div><div class="eyebrow">ADMINISTRATION</div><h1>Academic setup</h1><p class="subtitle">Organize the academic structure used across UniDoc.</p></div><button class="button primary" @click="notice='Type a name below to add an entry.'">＋ Add {{active==='Academic years'?'year':active.slice(0,-1).toLowerCase()}}</button></div><div class="panel academic-panel"><div class="tabs"><button v-for="tab in tabs" :key="tab" :class="{selected:active===tab}" @click="select(tab)">{{tab}}<span>{{tab==='Majors'?3:tab==='Generations'?2:tab==='Academic years'?4:5}}</span></button></div><div class="academic-toolbar"><div><h2>{{active}}</h2><p>Manage the {{active.toLowerCase()}} available in the portal.</p></div><label class="search-box"><span>⌕</span><input placeholder="Search entries…"/></label></div><div class="inline-add"><input v-model="newItem" :placeholder="`Add a new ${active.toLowerCase().replace(/s$/, '')}…`" @keyup.enter="add"/><button class="button secondary" @click="add">Add entry</button></div><p v-if="notice" class="notice">{{notice}}</p><DataTable :columns="['NAME','DOCUMENTS','STATUS','CREATED','ACTIONS']"><tr v-for="(v,i) in values" :key="v"><td><strong>{{v}}</strong></td><td>{{[248,186,132,98,74][i%5]}}</td><td><span class="status-pill approved">Active</span></td><td>Sep {{String(4+i).padStart(2,'0')}}, 2026</td><td><button class="table-action">Edit</button><button class="table-action danger-text" @click="values.splice(i,1)">Remove</button></td></tr></DataTable><div class="table-bottom">Showing {{values.length}} entries <span>Changes are only reflected in this demo session.</span></div></div></section></template>
+
+<template>
+  <section>
+    <div class="page-title-row">
+      <div><div class="eyebrow">ADMINISTRATION</div><h1>Academic setup</h1><p class="subtitle">Manage the academic options used in UniDoc.</p></div>
+    </div>
+
+    <div class="panel academic-panel">
+      <div class="tabs">
+        <button v-for="(list, name) in lists" :key="name" :class="{ selected: activeList === name }" @click="activeList = name; notice = ''">{{ name }} <span>{{ list.value.length }}</span></button>
+      </div>
+      <div class="academic-toolbar"><div><h2>{{ activeList }}</h2><p>These names are used in document and user forms.</p></div></div>
+      <div class="inline-add">
+        <input v-model="newName" :placeholder="`Add a ${activeList.toLowerCase().replace(/s$/, '')}`" @keyup.enter="addItem" />
+        <button class="button secondary" @click="addItem">Add</button>
+      </div>
+      <p v-if="notice" class="notice">{{ notice }}</p>
+      <DataTable :columns="['NAME', 'ACTIONS']">
+        <tr v-for="(name, index) in currentList" :key="name">
+          <td><strong>{{ name }}</strong></td>
+          <td><button class="table-action danger-text" @click="removeItem(index)">Remove</button></td>
+        </tr>
+      </DataTable>
+      <div v-if="!currentList.length" class="empty-state">No {{ activeList.toLowerCase() }} have been added.</div>
+    </div>
+  </section>
+</template>
