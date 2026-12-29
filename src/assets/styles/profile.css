@@ -1,0 +1,285 @@
+﻿
+
+.section-heading h2,.panel-heading h2,.academic-toolbar h2,.user-toolbar h2 {
+  font:700 15px Manrope,sans-serif;
+  color:#25344e;
+  margin-bottom:4px
+}
+
+.section-heading p,.panel-heading p,.academic-toolbar p,.user-toolbar p {
+  color:#8a95a5;
+  font-size:11px;
+  margin:0
+}
+
+.academic-toolbar,.user-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 0 13px
+}
+
+.user-stats {
+  display:flex;
+  gap:12px;
+  margin-bottom:19px
+}
+
+.user-table-panel {
+  padding:0 17px 8px
+}
+
+.user-toolbar .search-box {
+  max-width:230px
+}
+
+.user-name-cell {
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.user-name-cell strong,.user-name-cell small {
+  display:block
+}
+
+.user-name-cell strong {
+  font-size:10px
+}
+
+.user-name-cell small {
+  font-size:9px;
+  color:#939eac;
+  margin-top:3px
+}
+
+.profile-layout {
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:16px;
+  align-items:start
+}
+
+.profile-card {
+  overflow:hidden
+}
+
+.profile-banner {
+  height:78px;
+  background:linear-gradient(110deg,#172554,#234c93 55%,#3b82f6)
+}
+
+.profile-main {
+  display:flex;
+  align-items:center;
+  padding:0 18px 17px;
+  gap:13px
+}
+
+.profile-avatar {
+  width:58px;
+  height:58px;
+  border:4px solid white;
+  border-radius:50%;
+  background:#e4edff;
+  color:#325baf;
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  margin-top:-26px
+}
+
+.profile-identity {
+  flex:1
+}
+
+.profile-identity h2 {
+  font:700 15px Manrope;
+  margin:8px 0 3px;
+  color:#263650
+}
+
+.profile-identity p {
+  font-size:10px;
+  color:#8a95a5;
+  margin:0 0 7px
+}
+
+.profile-details {
+  border-top:1px solid #edf0f4;
+  padding:13px 18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr)
+}
+
+.profile-details small,.profile-details strong {
+  display:block
+}
+
+.profile-details small {
+  font-size:8px;
+  color:#9aa4b1;
+  letter-spacing:.4px;
+  margin-bottom:5px
+}
+
+.profile-details strong {
+  font-size:10px;
+  color:#526077
+}
+
+.settings-panel {
+  padding:17px;
+  margin-top:14px
+}
+
+.toggle-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-top:1px solid #eff1f4;
+  position:relative
+}
+
+.toggle-row b,.toggle-row small {
+  display:block
+}
+
+.toggle-row b {
+  font-size:10px;
+  color:#405069
+}
+
+.toggle-row small {
+  font-size:9px;
+  color:#909baa;
+  margin-top:3px
+}
+
+.toggle-row input {
+  position:absolute;
+  right:0;
+  opacity:0
+}
+
+.toggle-row i {
+  width:29px;
+  height:16px;
+  border-radius:10px;
+  background:#d5dce5;
+  position:relative
+}
+
+.toggle-row i:after {
+  content:'';
+  position:absolute;
+  width:12px;
+  height:12px;
+  left:2px;
+  top:2px;
+  border-radius:50%;
+  background:white;
+  transition:.15s
+}
+
+.toggle-row input:checked+i {
+  background:#3b82f6
+}
+
+.toggle-row input:checked+i:after {
+  transform:translateX(13px)
+}
+
+.edit-profile {
+  padding:18px
+}
+
+.edit-profile .field {
+  margin-bottom:12px
+}
+
+.edit-profile .field:last-of-type {
+  margin-bottom:18px
+}
+
+.edit-profile input:disabled {
+  background:#f7f8fa;
+  color:#8c97a5
+}
+
+.login-layout {
+  min-height:100vh
+}
+
+.login-screen {
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 10%,#f0f5ff 0,#f7f9fc 48%,#f8fafc 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:38px 20px 20px
+}
+
+.login-brand {
+  margin-bottom:27px
+}
+
+.login-card {
+  width:min(400px,100%);
+  background:white;
+  border:1px solid #e8edf3;
+  border-radius:11px;
+  padding:27px 30px;
+  box-shadow:0 8px 28px #19355b0a
+}
+
+.login-card h1 {
+  font-size:21px;
+  margin-bottom:6px
+}
+
+.login-card>p {
+  font-size:11px;
+  color:#8995a5;
+  margin-bottom:21px
+}
+
+.login-card form>label {
+  display:block;
+  font-size:10px;
+  font-weight:600;
+  color:#506078;
+  margin:12px 0 6px
+}
+
+.login-card form>input {
+  height:37px;
+  width:100%;
+  border:1px solid #e1e6ed;
+  border-radius:5px;
+  padding:0 10px;
+  outline:0;
+  font-size:11px
+}
+
+.login-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:13px
+}
+
+.login-row .role-label {
+  margin:0;
+  font-size:10px;
+  font-weight:600;
+  color:#506078
+}
+
+.login-footer {
+  margin-top:auto;
+  padding-top:30px;
+  color:#9aa4b1;
+  font-size:9px
+}

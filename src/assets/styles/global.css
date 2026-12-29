@@ -1,8 +1,90 @@
 ﻿@import './variables.css';
 @import './reset.css';
 @import './layout.css';
-@import './components.css';
+@import './sidebar.css';
+@import './header.css';
+@import './buttons.css';
+@import './cards.css';
+@import './forms.css';
+@import './tables.css';
+@import './documents.css';
+@import './assignments.css';
+@import './approvals.css';
+@import './profile.css';
 @import './utilities.css';
+
+.panel,.stat-card,.document-card,.login-card,.profile-card,
+.activity-panel,.quick-panel,.dashboard-section,.form-panel,
+.settings-panel,.edit-profile,.access-preview {
+  color:var(--main-text);
+  background:var(--card-background);
+  border-color:var(--border-color);
+}
+.button.primary { color:#fff; background:var(--primary-green); box-shadow:0 2px 4px #194c3c1a; }
+.button.primary:hover { background:var(--primary-hover); }
+.button.secondary,.plain-btn { color:var(--main-text); background:#fff; border-color:var(--border-color); }
+.text-link,.group-summary>a,.upcoming-arrow { color:var(--primary-green); }
+.icon-button { color:var(--secondary-text); border-color:var(--border-color); background:#fff; }
+.filter-panel,.search-box { border-color:var(--border-color); background:#fff; }
+.search-box>span,.search-box input::placeholder,.search-box kbd { color:var(--secondary-text); }
+.search-box input { color:var(--main-text); }
+.search-box kbd { border-color:var(--border-color); }
+.tabs { border-color:var(--border-color); }
+.tabs button { color:var(--secondary-text); }
+.tabs button.selected,.table-action { color:var(--primary-green); }
+.tabs button.selected:after { background:var(--primary-green); }
+.step-number { color:var(--primary-green); background:var(--accent-background); }
+.table-bottom { color:var(--secondary-text); }
+
+input,select,textarea {
+  color:var(--main-text);
+  background:#fff;
+  border-color:var(--border-color);
+}
+input:focus,select:focus,textarea:focus,
+.search-box:focus-within,.field input:focus,.field select:focus {
+  border-color:var(--primary-green);
+  box-shadow:0 0 0 2px #328f7218;
+}
+table th { color:var(--secondary-text); border-color:var(--border-color); }
+table td { color:var(--main-text); border-color:var(--border-color); }
+.table-wrap,.table-wrap table { background:#fff; }
+.empty-state { color:var(--secondary-text); }
+
+.stat-icon.blue,.qa-icon.blue,.file-icon.blue,.academic-info-icon.blue,
+.welcome-icon,.preview-title { color:var(--primary-green); background:var(--accent-background); }
+.stat-icon.green,.qa-icon.green,.file-icon.green,.academic-info-icon.green,
+.activity-dot.green-dot { color:#26745b; background:var(--accent-background); }
+.avatar.orange,.avatar.purple,.activity-dot.amber-dot,
+.stat-icon.orange,.qa-icon.orange,.file-icon.amber,.academic-info-icon.orange {
+  color:#356b54;
+  background:var(--accent-background);
+}
+.activity-dot.blue-dot,.stat-icon.purple,.qa-icon.purple,
+.file-icon.violet,.academic-info-icon.violet { color:#26745b; background:var(--accent-background); }
+.role-pill.admin,.role-pill.teacher,.role-pill.student,
+.pending-chip,.count-label,.preview-live { color:#356b54; background:var(--accent-background); }
+.pending-chip span { background:var(--primary-green); }
+.table-approve { color:#26745b; background:var(--accent-background); }
+.table-reject { color:#547564; border-color:var(--border-color); background:#fff; }
+.approval-tip { color:#356b54; border-color:var(--border-color); background:var(--accent-background); }
+.approval-tip strong { color:var(--main-text); }
+.modal-symbol { color:#547564; background:var(--accent-background); }
+.reject-button { color:#fff; background:#547564; }
+.empty-state { border-color:var(--border-color); background:#fff; }
+.access-option { color:var(--main-text); border-color:var(--border-color); background:var(--accent-background); }
+.access-option input:checked+.access-radio { border-color:var(--primary-green); }
+.access-option input:checked+.access-radio:after { background:var(--primary-green); }
+.access-lock,.academic-lock { color:var(--primary-green); }
+.access-preview dl div,.academic-info-item { color:var(--main-text); border-color:var(--border-color); background:#fff; }
+.status,.assignment-status { color:#547564; background:var(--accent-background); }
+.assignment-status.submitted,.approved,.badge-approved { color:#26745b; background:var(--accent-background); }
+.activity-item,.quick-action { border-color:var(--border-color); }
+.drop-zone,.assignment-drop.is-dragging { border-color:var(--primary-green); background:var(--accent-background); }
+.login-screen { background:var(--main-background); }
+.profile-banner { background:linear-gradient(110deg,#216b55,#328f72 55%,#62ad91); }
+.profile-avatar { color:var(--sidebar-green); background:var(--accent-background); }
+.toggle-row input:checked+i { background:var(--primary-green); }
 
 
 

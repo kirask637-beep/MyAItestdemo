@@ -1,0 +1,253 @@
+
+
+.filter-panel {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  border:1px solid #e7ebf1;
+  border-radius:8px;
+  padding:11px;
+  margin-bottom:20px
+}
+
+.filter-panel select,.field select,.full-select {
+  height:34px;
+  border:1px solid #e3e8ef;
+  border-radius:5px;
+  background:white;
+  color:#58667b;
+  padding:0 9px;
+  font-size:10px;
+  min-width:110px;
+  flex:1
+}
+
+.search-box {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid #e3e8ef;
+  background:#fff;
+  border-radius:5px;
+  height:34px;
+  padding:0 9px;
+  flex:1;
+  min-width:180px
+}
+
+.search-box>span {
+  font-size:18px;
+  color:#8996a7
+}
+
+.search-box input {
+  border:0;
+  outline:0;
+  min-width:0;
+  flex:1;
+  font-size:10px;
+  color:#35435a
+}
+
+.search-box input::placeholder {
+  color:#a1aab7
+}
+
+.search-box kbd {
+  font-size:8px;
+  color:#99a3b0;
+  border:1px solid #e9edf1;
+  border-radius:3px;
+  padding:2px 4px
+}
+
+.form-panel {
+  padding:22px 25px;
+  max-width:860px
+}
+
+.form-section-head {
+  display:flex;
+  gap:11px;
+  align-items:center;
+  margin:1px 0 19px
+}
+
+.step-number {
+  width:27px;
+  height:27px;
+  border-radius:7px;
+  background:#edf3ff;
+  color:#3972d2;
+  display:grid;
+  place-items:center;
+  font-size:10px;
+  font-weight:700
+}
+
+.form-section-head h2 {
+  font:700 13px Manrope,sans-serif;
+  color:#2a3851;
+  margin:0 0 3px
+}
+
+.form-section-head p {
+  font-size:10px;
+  color:#929cab;
+  margin:0
+}
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom:14px
+}
+
+.field label,.modal label {
+  font-size:10px;
+  font-weight:600;
+  color:#526078
+}
+
+.field label b {
+  color:#e17871
+}
+
+.field input,.field textarea,.field select,.modal textarea {
+  width:100%;
+  border:1px solid #e1e6ed;
+  border-radius:5px;
+  padding:9px 10px;
+  outline:0;
+  background:#fff;
+  color:#39475d;
+  font-size:11px
+}
+
+.field input,.field select {
+  height:35px
+}
+
+.field textarea,.modal textarea {
+  resize:vertical
+}
+
+.field input:focus,.field textarea:focus,.field select:focus {
+  border-color:#83a8ef;
+  box-shadow:0 0 0 2px #3b82f610
+}
+
+.field small {
+  font-size:9px;
+  color:#a0a8b4
+}
+
+.field-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 13px
+}
+
+.drop-zone {
+  min-height:112px;
+  border:1px dashed #cbd6e5;
+  background:#fbfcfe;
+  border-radius:7px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  color:#4a5c77;
+  cursor:pointer
+}
+
+.drop-zone input {
+  display:none
+}
+
+.upload-cloud {
+  width:27px;
+  height:27px;
+  border-radius:7px;
+  background:#edf3ff;
+  color:#3b82f6;
+  display:grid;
+  place-items:center;
+  font-size:17px
+}
+
+.drop-zone strong {
+  font-size:10px
+}
+
+.drop-zone small {
+  font-size:9px;
+  color:#9aa4b1
+}
+
+.form-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:19px
+}
+
+.notice {
+  font-size:11px;
+  color:#347c59;
+  background:#eff9f3;
+  border:1px solid #d9f0e2;
+  border-radius:5px;
+  padding:9px 11px;
+  margin:12px 0
+}
+
+.academic-toolbar .search-box {
+  max-width:210px
+}
+
+.inline-add input {
+  height:33px;
+  border:1px solid #e2e7ed;
+  border-radius:5px;
+  padding:0 10px;
+  font-size:10px;
+  flex:1;
+  outline:0
+}
+
+.inline-add .button {
+  height:33px
+}
+
+.modal .field {
+  margin-top:15px
+}
+
+.full-select {
+  display:block;
+  width:100%;
+  margin-top:7px;
+  height:37px
+}
+
+.form-panel select:invalid {
+  color:#929cab
+}
+
+.drop-zone {
+  position:relative
+}
+
+.drop-zone input {
+  display:block;
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+  overflow:hidden;
+  clip-path:inset(50%)
+}

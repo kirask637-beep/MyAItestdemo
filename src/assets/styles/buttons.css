@@ -1,0 +1,55 @@
+
+
+.button {
+  height:36px;
+  padding:0 14px;
+  border-radius:6px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  font-size:11px;
+  font-weight:600;
+  border:1px solid transparent
+}
+
+.button.primary {
+  background:#2858b9;
+  color:#fff;
+  box-shadow:0 2px 4px #193e891a
+}
+
+.button.primary:hover {
+  background:#1d479c
+}
+
+.button.secondary {
+  background:white;
+  color:#4b5b71;
+  border-color:#dfe5ed
+}
+
+.button span {
+  font-size:15px
+}
+
+.modal-close {
+  position:absolute;
+  top:13px;
+  right:14px;
+  border:0;
+  background:none;
+  font-size:22px;
+  color:#8490a0
+}
+
+.small-button {
+  height:29px;
+  font-size:9px
+}
+
+.full-button {
+  width:100%;
+  margin-top:18px;
+  height:38px
+}

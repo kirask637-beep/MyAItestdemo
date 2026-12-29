@@ -1,0 +1,87 @@
+
+
+nav {
+  display:flex;
+  flex-direction:column;
+  gap:4px
+}
+
+.help-card {
+  background:#f7f9fc;
+  border:1px solid #edf0f5;
+  border-radius:8px;
+  padding:14px;
+  margin:0 2px 14px
+}
+
+.help-icon {
+  width:23px;
+  height:23px;
+  border-radius:7px;
+  background:#e6efff;
+  color:#3b82f6;
+  display:grid;
+  place-items:center;
+  margin-bottom:10px;
+  font-weight:700
+}
+
+.help-card strong {
+  font-size:12px
+}
+
+.help-card p {
+  font-size:11px;
+  line-height:1.5;
+  color:#8490a1;
+  margin:4px 0 9px
+}
+
+.help-card button {
+  border:0;
+  background:none;
+  color:#3267cc;
+  font-size:11px;
+  padding:0;
+  font-weight:600
+}
+
+.avatar {
+  width:34px;
+  height:34px;
+  display:inline-grid;
+  place-items:center;
+  border-radius:50%;
+  background:#eaf0fd;
+  color:#3866ae;
+  font-size:11px;
+  font-weight:700;
+  flex:none
+}
+
+.avatar.mini {
+  width:30px;
+  height:30px
+}
+
+.avatar.tiny {
+  width:22px;
+  height:22px;
+  font-size:8px;
+  margin-right:5px
+}
+
+.avatar.orange {
+  background:#fff1df;
+  color:#aa6916
+}
+
+.avatar.purple {
+  background:#f1eaff;
+  color:#7853b1
+}
+
+.avatar.green {
+  background:#e6f6ee;
+  color:#37855e
+}

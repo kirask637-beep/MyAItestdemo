@@ -1,0 +1,39 @@
+
+
+.icon-button {
+  position:relative;
+  border:1px solid #e8edf2;
+  background:#fff;
+  width:32px;
+  height:32px;
+  border-radius:7px;
+  color:#63728a;
+  font-size:16px
+}
+
+.icon-button i {
+  position:absolute;
+  right:6px;
+  top:6px;
+  width:5px;
+  height:5px;
+  background:#ef6a66;
+  border-radius:50%
+}
+
+h1,h2,h3,p {
+  margin-top:0
+}
+
+h1 {
+  font:700 25px Manrope,sans-serif;
+  letter-spacing:-.8px;
+  color:#192846;
+  margin-bottom:7px
+}
+
+.modal h2 {
+  font:700 17px Manrope;
+  color:#25344e;
+  margin:0 0 6px
+}

@@ -1,0 +1,279 @@
+
+
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+  margin-bottom:32px
+}
+
+.stat-card {
+  background:#fff;
+  border:1px solid #e9edf2;
+  border-radius:8px;
+  padding:16px 17px 14px;
+  box-shadow:0 2px 5px #1d355508;
+  min-height:118px
+}
+
+.stat-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#748196;
+  font-size:11px
+}
+
+.stat-icon {
+  width:29px;
+  height:29px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  font-size:14px
+}
+
+.stat-icon.blue,.qa-icon.blue {
+  background:#edf3ff;
+  color:#4778da
+}
+
+.stat-icon.green {
+  background:#eaf8f0;
+  color:#3caa70
+}
+
+.stat-icon.orange,.qa-icon.orange {
+  background:#fff4e8;
+  color:#e89a3f
+}
+
+.stat-icon.purple,.qa-icon.purple {
+  background:#f1edff;
+  color:#8267d7
+}
+
+.stat-value {
+  display:block;
+  font:700 23px Manrope,sans-serif;
+  color:#1d2c47;
+  margin:9px 0 3px
+}
+
+.stat-note {
+  font-size:10px;
+  color:#9aa4b2
+}
+
+.section-heading,.panel-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between
+}
+
+.bottom-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:15px;
+  margin-top:24px
+}
+
+.panel {
+  background:#fff;
+  border:1px solid #e7ebf1;
+  border-radius:8px;
+  box-shadow:0 2px 5px #1d355506
+}
+
+.activity-panel,.quick-panel {
+  padding:17px
+}
+
+.panel-heading {
+  margin-bottom:15px
+}
+
+.activity-list {
+  display:flex;
+  flex-direction:column
+}
+
+.activity-item {
+  display:flex;
+  gap:10px;
+  padding:11px 0;
+  border-top:1px solid #f0f2f5
+}
+
+.activity-dot {
+  width:25px;
+  height:25px;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  font-size:11px
+}
+
+.activity-item strong {
+  font-size:10px;
+  color:#35435b
+}
+
+.activity-item p {
+  font-size:10px;
+  color:#79869a;
+  margin:3px 0
+}
+
+.activity-item p b {
+  font-weight:500;
+  color:#526078
+}
+
+.activity-item small {
+  font-size:9px;
+  color:#a2aab6
+}
+
+.quick-action {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-top:1px solid #f0f2f5
+}
+
+.qa-icon {
+  width:29px;
+  height:29px;
+  border-radius:7px;
+  display:grid;
+  place-items:center
+}
+
+.quick-action b,.quick-action small {
+  display:block
+}
+
+.quick-action b {
+  font-size:10px;
+  color:#35435a
+}
+
+.quick-action small {
+  font-size:9px;
+  color:#8a96a7;
+  margin-top:3px
+}
+
+.quick-action i {
+  font-style:normal;
+  color:#8c99a9
+}
+
+.results-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px
+}
+
+.results-head strong {
+  font-size:11px;
+  color:#506078
+}
+
+.library-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr))
+}
+
+.mini-stat {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:165px;
+  background:#fff;
+  border:1px solid #e7ebf1;
+  border-radius:7px;
+  padding:10px 12px
+}
+
+.mini-stat small,.mini-stat strong {
+  display:block
+}
+
+.mini-stat small {
+  font-size:9px;
+  color:#8c98a8;
+  margin-bottom:3px
+}
+
+.mini-stat strong {
+  font:700 15px Manrope,sans-serif;
+  color:#293750
+}
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#15243b80;
+  z-index:20;
+  display:grid;
+  place-items:center;
+  padding:20px
+}
+
+.modal {
+  position:relative;
+  background:white;
+  width:min(460px,100%);
+  border-radius:10px;
+  padding:24px;
+  box-shadow:0 20px 60px #11213b40
+}
+
+.modal>p {
+  font-size:11px;
+  color:#8792a1;
+  line-height:1.5;
+  margin-bottom:18px
+}
+
+.modal-symbol {
+  width:29px;
+  height:29px;
+  display:grid;
+  place-items:center;
+  background:#fff4e8;
+  color:#d68a32;
+  border-radius:7px;
+  margin-bottom:12px;
+  font-weight:700
+}
+
+.empty-state {
+  background:white;
+  border:1px dashed #dce3eb;
+  border-radius:7px;
+  padding:30px;
+  text-align:center;
+  color:#8b97a7;
+  font-size:11px;
+  grid-column:1/-1
+}
+
+.welcome-icon {
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  background:#edf3ff;
+  color:#3b82f6;
+  border-radius:8px;
+  margin-bottom:13px
+}
+
+.dashboard-section .panel-heading {
+  margin-bottom:13px
+}
